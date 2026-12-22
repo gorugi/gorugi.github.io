@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고르기전에 상품 모음</title><meta name="description" content="고르기전에 영상에 나온 상품을 번호로 찾는 페이지">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF8DC;color:#1b1b1b;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.45}
+.notice{background:#1b1b1b;color:#fff;font-size:14px;text-align:center;padding:10px 16px}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0;font-size:28px}p{margin:4px 0 18px;font-size:15px}
+input{width:100%;height:52px;border:2px solid #1b1b1b;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;background:#fff}
+input:focus-visible,a:focus-visible{outline:3px solid #B58900;outline-offset:2px}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+a{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:10px;color:inherit;text-decoration:none;box-shadow:0 1px 4px #0002}
+img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none}
+b{display:inline-block;background:#FFE14A;border-radius:8px;padding:1px 10px;font-size:15px}
+strong{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}small{color:#555;font-size:14px}
+#none{display:none;text-align:center;padding:28px 0}
+</style></head><body>
+<div class="notice">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<main><h1>고르기전에</h1><p>영상에서 말한 번호를 찾아 누르세요.</p>
+<input id="q" type="search" placeholder="번호나 상품 이름" aria-label="번호나 상품 이름으로 찾기">
+<ul><li data-n="1"><a href="https://link.coupang.com/a/jGzFNH1QgC" rel="sponsored nofollow noopener"><img src="img/1.jpg" alt=""><span><b>1번</b><strong>전동 거품 분무기</strong><small>솔리드 SOL-EP15 · 욕실, 세차</small></span></a></li></ul><div id="none">찾는 상품이 없습니다.</div></main>
+<script>
+const q=document.getElementById("q"),li=[...document.querySelectorAll("li")];
+q.oninput=()=>{const v=q.value.trim().toLowerCase().replace(/번$/,"");let n=0;
+for(const e of li){const ok=!v||(/^\d+$/.test(v)?e.dataset.n===v:e.innerText.toLowerCase().includes(v));e.hidden=!ok;n+=ok}
+document.getElementById("none").style.display=n?"none":"block"};
+</script></body></html>
